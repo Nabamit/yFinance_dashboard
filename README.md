@@ -1,50 +1,40 @@
-# Market Pulse: a yfinance + Streamlit dashboard
+# Market Pulse
 
-Built by **Satyaki Das**, Classroom Tech · Call / WhatsApp **+91 89818 38547** · [classroomtech.in](https://classroomtech.in)
-
-An interactive market dashboard that pulls live and historical data from Yahoo Finance
-through the [`yfinance`](https://pypi.org/project/yfinance/) package and lets you slice it with
-a sidebar of filters.
+An interactive, mobile-responsive market analytics dashboard built with Streamlit, Plotly, and [`yfinance`](https://pypi.org/project/yfinance/) for exploring equities, indices, ETFs, crypto, commodities, and FX.
 
 ## Setup
 
 ```bash
-python3 -m venv .venv
+python -m venv .venv
+# Linux / macOS:
 source .venv/bin/activate
+# Windows (PowerShell):
+.\.venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Then open http://localhost:8501.
+Open `http://localhost:8501` in your browser.
 
-## Files
+## Project Structure
 
 | File | Purpose |
 |------|---------|
-| `app.py` | Streamlit UI: sidebar filters and the five tabs |
-| `data.py` | All yfinance calls (`download`, `Ticker.info`, `income_stmt`, `dividends`), cached with `st.cache_data` |
-| `analytics.py` | Indicators (SMA, EMA, Bollinger, RSI, MACD) and risk/return metrics |
-| `branding.py` | Classroom Tech name, contact details, colours and logo paths (edit here to change branding everywhere) |
-| `assets/` | Classroom Tech logos (light for dark backgrounds, dark for white) |
-| `config.py` | Ticker universe (US, India NSE, indices, ETFs, crypto, commodities/FX), periods, intervals |
+| `app.py` | Responsive Streamlit UI, sidebar filters, and five interactive tabs |
+| `data.py` | Cached `yfinance` data access (`download`, `Ticker.info`, `income_stmt`, `dividends`) with fallback & error handling |
+| `analytics.py` | Technical indicators (SMA, EMA, Bollinger Bands, RSI, MACD) and risk/return metrics |
+| `config.py` | Ticker universe (US, India NSE, indices, ETFs, crypto, commodities/FX), periods, and intervals |
 | `requirements.txt` | Python dependencies |
-| `.streamlit/config.toml` | Theme |
-| `docs/capture_screenshots.py` | Takes screenshots of each tab (Playwright + Chrome) |
-| `docs/make_pdf.py` | Builds `docs/Market_Pulse_Dashboard.pdf` |
+| `.streamlit/config.toml` | Streamlit theme and server settings |
 
-## Filters
+## Features
 
-1. **Universe**: market, sector, tickers, free-text custom tickers (any Yahoo symbol).
-2. **Time**: preset period (1M to 10Y, YTD) or a custom date range; daily / weekly / monthly bars.
-3. **Chart**: price field, chart type (candlestick, OHLC, line, area), rebase to 100, log scale, indicators.
-4. **Screener**: period-return range, max volatility, min Sharpe, optional "apply to all charts", risk-free rate.
+- **Filters**: Market, sector, preset & custom Yahoo tickers, preset or custom date ranges, daily/weekly/monthly bars, chart overlays/indicators, and quantitative screener thresholds.
+- **Overview**: Responsive KPI cards, normalized/raw price comparison chart, screener table, and period return ranking.
+- **Technicals**: Candlestick, OHLC, Line, or Area charts with SMA/EMA/Bollinger overlays and Volume/RSI/MACD sub-panels.
+- **Risk & Returns**: Risk-return scatter, correlation matrix, drawdown curve, return histogram, rolling volatility, and monthly return heatmap.
+- **Fundamentals**: Valuation snapshot, metric comparison, annual income statement, and dividend history.
+- **Data**: Filterable OHLCV table with CSV exports.
 
-## Tabs
-
-- **Overview**: KPI cards, comparison chart, screener table, period-return bars.
-- **Technicals**: price chart with overlays plus Volume / RSI / MACD panels.
-- **Risk & Returns**: risk-return scatter, correlation heatmap, drawdowns, return histogram, rolling volatility, monthly heatmap.
-- **Fundamentals**: valuation snapshot, metric comparison, annual income statement, dividend history.
-- **Data**: raw OHLCV table with CSV downloads.
-
-Data comes from Yahoo Finance's public endpoints and is meant for research and learning, not trading.
+> Data is sourced from Yahoo Finance public endpoints for research and educational purposes only, not investment advice.
