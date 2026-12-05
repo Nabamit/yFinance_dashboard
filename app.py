@@ -19,9 +19,6 @@ from config import INDICATORS, INTERVALS, MARKETS, PERIODS, PERIODS_PER_YEAR, UN
 from data import load_dividends, load_financials, load_many_info, load_prices
 
 PRIMARY_BLUE = "#0673F9"
-ACCENT_AMBER = "#F59E0B"
-DARK_BG = "#16191D"
-DARKER_BG = "#0B0C0E"
 
 st.set_page_config(
     page_title="Market Pulse",
@@ -51,87 +48,39 @@ PLOTLY_CFG = {
 }
 
 st.markdown(
-    f"""
+    """
     <style>
-      html, body, [data-testid="stAppViewContainer"] {{
+      html, body, [data-testid="stAppViewContainer"] {
         overflow-x: hidden;
-      }}
-      .block-container {{
+      }
+      .block-container {
         padding-top: 2.2rem;
         padding-bottom: 2.5rem;
-      }}
+      }
 
-      /* Hero Header */
-      .mp-hero {{
-        background: linear-gradient(125deg, {DARKER_BG} 0%, {DARK_BG} 62%, #10233f 100%);
-        border-radius: 14px;
-        padding: 20px 24px;
-        margin-bottom: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }}
-      .mp-kicker {{
-        color: {ACCENT_AMBER};
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        margin-bottom: 4px;
-      }}
-      .mp-title {{
-        color: #ffffff !important;
-        font-size: clamp(1.4rem, 3vw, 2.05rem);
-        font-weight: 800;
-        line-height: 1.15;
-        margin: 0;
-      }}
-      .mp-sub {{
-        color: #aab2bf;
-        font-size: 0.9rem;
-        margin-top: 4px;
-      }}
-      .mp-pills {{
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: center;
-      }}
-      .mp-pill {{
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        color: #e5e7eb;
-        font-size: 0.78rem;
-        font-weight: 600;
-        padding: 5px 10px;
-        border-radius: 999px;
-        white-space: nowrap;
-      }}
-      .mp-mobile-tip {{
+      /* Mobile filter hint */
+      .mp-mobile-tip {
         display: none;
         font-size: 0.8rem;
         color: #6b7280;
-        margin: 2px 0 8px;
-      }}
+        margin: -6px 0 8px;
+      }
 
       /* Responsive KPI Card Grid */
-      .mp-kpi-grid {{
+      .mp-kpi-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
         gap: 10px;
         margin: 6px 0 14px;
-      }}
-      .mp-kpi-card {{
+      }
+      .mp-kpi-card {
         background: rgba(127, 127, 127, 0.06);
         border: 1px solid rgba(127, 127, 127, 0.2);
         border-radius: 12px;
         padding: 12px 14px;
         min-width: 0;
-      }}
-      .mp-kpi-label {{
+      }
+      .mp-kpi-label {
         font-size: 0.78rem;
         font-weight: 600;
         opacity: 0.78;
@@ -139,101 +88,94 @@ st.markdown(
         overflow: hidden;
         text-overflow: ellipsis;
         margin-bottom: 4px;
-      }}
-      .mp-kpi-val {{
+      }
+      .mp-kpi-val {
         font-size: clamp(1.1rem, 2.2vw, 1.45rem);
         font-weight: 700;
         line-height: 1.2;
         margin-bottom: 4px;
         word-break: break-word;
-      }}
-      .mp-kpi-delta {{
+      }
+      .mp-kpi-delta {
         font-size: 0.78rem;
         font-weight: 600;
         display: inline-block;
         padding: 2px 7px;
         border-radius: 6px;
-      }}
-      .mp-kpi-up {{
+      }
+      .mp-kpi-up {
         color: #15803d;
         background: rgba(22, 163, 74, 0.12);
-      }}
-      .mp-kpi-down {{
+      }
+      .mp-kpi-down {
         color: #b91c1c;
         background: rgba(220, 38, 38, 0.12);
-      }}
-      .mp-kpi-neutral {{
+      }
+      .mp-kpi-neutral {
         opacity: 0.75;
         background: rgba(127, 127, 127, 0.12);
-      }}
+      }
 
       /* Touch-friendly Tabs & Controls */
-      div[data-baseweb="tab-list"] {{
+      div[data-baseweb="tab-list"] {
         overflow-x: auto;
         flex-wrap: nowrap;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         gap: 4px;
-      }}
-      div[data-baseweb="tab-list"]::-webkit-scrollbar {{
+      }
+      div[data-baseweb="tab-list"]::-webkit-scrollbar {
         display: none;
-      }}
-      button[data-baseweb="tab"] {{
+      }
+      button[data-baseweb="tab"] {
         white-space: nowrap;
         flex-shrink: 0;
         min-height: 42px;
         padding-left: 12px !important;
         padding-right: 12px !important;
-      }}
-      div[role="radiogroup"] {{
+      }
+      div[role="radiogroup"] {
         flex-wrap: wrap;
         gap: 6px;
-      }}
-      div[data-testid="stMetric"] {{
+      }
+      div[data-testid="stMetric"] {
         background: rgba(127, 127, 127, 0.06);
         border: 1px solid rgba(127, 127, 127, 0.18);
         border-radius: 10px;
         padding: 10px 14px;
-      }}
+      }
 
       /* Footer */
-      .mp-foot {{
+      .mp-foot {
         margin-top: 28px;
         padding: 14px 4px;
         border-top: 1px solid rgba(127, 127, 127, 0.22);
         color: #6b7280;
         font-size: 0.82rem;
         text-align: center;
-      }}
+      }
 
       /* Mobile Breakpoint */
-      @media (max-width: 768px) {{
-        .block-container {{
-          padding-top: 1.25rem !important;
-          padding-left: 0.8rem !important;
-          padding-right: 0.8rem !important;
-        }}
-        .mp-hero {{
-          padding: 15px 16px;
-          border-radius: 12px;
-        }}
-        .mp-sub {{
-          font-size: 0.82rem;
-        }}
-        .mp-mobile-tip {{
+      @media (max-width: 768px) {
+        .block-container {
+          padding-top: 1.5rem !important;
+          padding-left: 0.85rem !important;
+          padding-right: 0.85rem !important;
+        }
+        .mp-mobile-tip {
           display: block;
-        }}
-        .mp-kpi-grid {{
+        }
+        .mp-kpi-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 8px;
-        }}
-        .mp-kpi-card {{
+        }
+        .mp-kpi-card {
           padding: 10px 11px;
-        }}
-        button, [data-baseweb="select"], input {{
+        }
+        button, [data-baseweb="select"], input {
           font-size: 16px !important;
-        }}
-      }}
+        }
+      }
     </style>
     """,
     unsafe_allow_html=True,
@@ -368,20 +310,9 @@ if sb.button("🔄 Clear cache & refresh", width="stretch"):
 # =====================================================================
 # Header & Data Load
 # =====================================================================
+st.title("Market Pulse Dashboard")
 st.markdown(
-    f"""<div class="mp-hero">
-      <div>
-        <div class="mp-kicker">Live Market Analytics</div>
-        <div class="mp-title">Market Pulse Dashboard</div>
-        <div class="mp-sub">Stocks, indices, ETFs, crypto &amp; FX powered by Yahoo Finance</div>
-      </div>
-      <div class="mp-pills">
-        <span class="mp-pill">{len(tickers)} Selected</span>
-        <span class="mp-pill">{interval_name} Bars</span>
-        <span class="mp-pill">{start:%d %b %Y} → {end:%d %b %Y}</span>
-      </div>
-    </div>
-    <div class="mp-mobile-tip">💡 Tap <b>›</b> at the top-left to open filters &amp; tickers.</div>""",
+    '<div class="mp-mobile-tip">💡 Tap <b>›</b> at the top-left to open filters &amp; tickers.</div>',
     unsafe_allow_html=True,
 )
 
@@ -432,7 +363,8 @@ prices = price_df[[t for t in active if t in price_df.columns]]
 color_map = {t: PALETTE[i % len(PALETTE)] for i, t in enumerate(summary.index)}
 
 st.caption(
-    f"{len(active)} active tickers · {len(prices):,} bars · screener pass: {len(passed)}/{len(summary)}"
+    f"{len(active)} tickers · {start:%d %b %Y} → {end:%d %b %Y} · {interval_name} bars · "
+    f"{len(prices):,} rows · screener pass: {len(passed)}/{len(summary)}"
 )
 
 tab_over, tab_tech, tab_risk, tab_fund, tab_data = st.tabs(
